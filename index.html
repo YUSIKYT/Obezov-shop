@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Obezov — Продажа голды Standoff 2</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+        :root {
+            --so2-orange: #ff8c00;
+            --so2-dark: #0f111a;
+            --so2-card: rgba(30, 35, 50, 0.8);
+        }
+
+        body {
+            background-color: var(--so2-dark);
+            color: white;
+            font-family: 'Roboto', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .heading-font {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .bg-gradient-so2 {
+            background: linear-gradient(135deg, #1a1c2c 0%, #0f111a 100%);
+        }
+
+        .gold-card {
+            background: var(--so2-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 140, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .gold-card:hover {
+            border-color: var(--so2-orange);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(255, 140, 0, 0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #ff8c00, #ff4500);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            filter: brightness(1.2);
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.5);
+        }
+
+        .custom-shape-divider-bottom {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        /* Анимация появления */
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Стили для модального окна */
+        #orderModal {
+            display: none;
+            background: rgba(0, 0, 0, 0.85);
+        }
+    </style>
+</head>
+<body class="bg-gradient-so2">
+
+    <!-- Навигация -->
+    <nav class="fixed w-full z-50 bg-black/50 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <img src="Standoff-2.webp" alt="Obezov Logo" class="h-12 w-12 rounded-lg object-cover border border-orange-500">
+                    <span class="text-2xl font-bold heading-font tracking-wider text-orange-500">OBEZOV</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="flex space-x-8">
+                        <a href="#home" class="hover:text-orange-500 transition">Главная</a>
+                        <a href="#shop" class="hover:text-orange-500 transition">Магазин</a>
+                        <a href="#reviews" class="hover:text-orange-500 transition">Отзывы</a>
+                        <a href="#faq" class="hover:text-orange-500 transition">FAQ</a>
+                    </div>
+                </div>
+                <div>
+                    <a href="#shop" class="btn-primary px-6 py-2 rounded-full font-bold uppercase text-sm tracking-widest">Купить голду</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Главный экран -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="1f07c3d9-5412-6850-ec21-e3fe5112ee58.jpg" alt="Background" class="w-full h-full object-cover opacity-30 scale-110">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0f111a] via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4 fade-in">
+            <h1 class="text-5xl md:text-8xl font-black heading-font mb-6 tracking-tighter">
+                <span class="text-white">ЛУЧШАЯ</span> <span class="text-orange-500">ГОЛДА</span>
+            </h1>
+            <p class="text-xl md:text-2xl text-gray-300 max-w-2xl mx-auto mb-10 font-light">
+                Моментальное пополнение, гарантия безопасности и самые низкие цены в СНГ. Стань лучшим в Standoff 2 вместе с Obezov.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#shop" class="btn-primary px-10 py-4 rounded-xl text-lg font-bold flex items-center justify-center gap-2">
+                    <i class="fas fa-shopping-cart"></i> ПЕРЕЙТИ К ПОКУПКАМ
+                </a>
+                <a href="https://t.me/" target="_blank" class="bg-blue-600 hover:bg-blue-700 px-10 py-4 rounded-xl text-lg font-bold flex items-center justify-center gap-2 transition">
+                    <i class="fab fa-telegram"></i> НАШ ТЕЛЕГРАМ
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Магазина -->
+    <section id="shop" class="py-24 px-4 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl font-bold heading-font text-orange-500 mb-4">ВЫБЕРИ СВОЙ ПАКЕТ</h2>
+            <div class="h-1 w-24 bg-orange-500 mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Товар 1 -->
+            <div class="gold-card p-6 rounded-2xl flex flex-col items-center text-center">
+                <div class="bg-orange-500/10 p-4 rounded-full mb-4">
+                    <i class="fas fa-coins text-4xl text-orange-500"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">100 GOLD</h3>
+                <p class="text-gray-400 mb-6 italic">Начальный буст</p>
+                <div class="text-3xl font-black text-white mb-6">89 ₽</div>
+                <button onclick="openOrder('100 Gold', 89)" class="w-full btn-primary py-3 rounded-xl font-bold">КУПИТЬ</button>
+            </div>
+
+            <!-- Товар 2 -->
+            <div class="gold-card p-6 rounded-2xl flex flex-col items-center text-center relative overflow-hidden">
+                <div class="absolute top-4 right-0 bg-red-600 text-xs font-bold px-3 py-1 rotate-45 transform translate-x-3 -translate-y-1">ХИТ</div>
+                <div class="bg-orange-500/10 p-4 rounded-full mb-4">
+                    <i class="fas fa-coins text-4xl text-orange-500"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">500 GOLD</h3>
+                <p class="text-gray-400 mb-6 italic">Для скинов Rare</p>
+                <div class="text-3xl font-black text-white mb-6">399 ₽</div>
+                <button onclick="openOrder('500 Gold', 399)" class="w-full btn-primary py-3 rounded-xl font-bold">КУПИТЬ</button>
+            </div>
+
+            <!-- Товар 3 -->
+            <div class="gold-card p-6 rounded-2xl flex flex-col items-center text-center">
+                <div class="bg-orange-500/10 p-4 rounded-full mb-4">
+                    <i class="fas fa-coins text-4xl text-orange-500"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">1000 GOLD</h3>
+                <p class="text-gray-400 mb-6 italic">Для покупки ножа</p>
+                <div class="text-3xl font-black text-white mb-6">749 ₽</div>
+                <button onclick="openOrder('1000 Gold', 749)" class="w-full btn-primary py-3 rounded-xl font-bold">КУПИТЬ</button>
+            </div>
+
+            <!-- Товар 4 -->
+            <div class="gold-card p-6 rounded-2xl flex flex-col items-center text-center border-orange-500/50">
+                <div class="bg-orange-500/20 p-4 rounded-full mb-4">
+                    <i class="fas fa-gem text-4xl text-orange-400"></i>
+                </div>
+                <h3 class="text-2xl font-bold mb-2">3000 GOLD</h3>
+                <p class="text-gray-400 mb-6 italic">Инвентарь мечты</p>
+                <div class="text-3xl font-black text-white mb-6">1990 ₽</div>
+                <button onclick="openOrder('3000 Gold', 1990)" class="w-full btn-primary py-3 rounded-xl font-bold">КУПИТЬ</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Почему мы -->
+    <section class="py-20 bg-black/30">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
+            <div>
+                <i class="fas fa-bolt text-5xl text-orange-500 mb-6"></i>
+                <h4 class="text-xl font-bold mb-3 heading-font">БЫСТРО</h4>
+                <p class="text-gray-400">Вывод голды занимает от 5 до 15 минут после оплаты заказа.</p>
+            </div>
+            <div>
+                <i class="fas fa-shield-alt text-5xl text-orange-500 mb-6"></i>
+                <h4 class="text-xl font-bold mb-3 heading-font">БЕЗОПАСНО</h4>
+                <p class="text-gray-400">Мы используем проверенные методы передачи, чтобы ваш аккаунт был в безопасности.</p>
+            </div>
+            <div>
+                <i class="fas fa-headset text-5xl text-orange-500 mb-6"></i>
+                <h4 class="text-xl font-bold mb-3 heading-font">ПОДДЕРЖКА</h4>
+                <p class="text-gray-400">Наша команда работает 24/7 и готова ответить на любые вопросы.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer class="py-12 border-t border-white/10 mt-20">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-3 mb-6">
+                <img src="Standoff-2.webp" alt="Logo" class="h-8 rounded">
+                <span class="text-xl font-bold heading-font text-orange-500">OBEZOV</span>
+            </div>
+            <p class="text-gray-500 text-sm mb-6">
+                Obezov не является аффилированным лицом Axlebolt Ltd. Все торговые марки принадлежат их владельцам.
+            </p>
+            <div class="flex justify-center gap-6 text-gray-400">
+                <a href="#" class="hover:text-orange-500"><i class="fab fa-vk text-2xl"></i></a>
+                <a href="#" class="hover:text-orange-500"><i class="fab fa-telegram text-2xl"></i></a>
+                <a href="#" class="hover:text-orange-500"><i class="fab fa-youtube text-2xl"></i></a>
+            </div>
+            <p class="mt-8 text-xs text-gray-600">© 2024-2025 Obezov Shop. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Модальное окно заказа -->
+    <div id="orderModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4">
+        <div class="bg-[#1a1c2c] w-full max-w-md rounded-3xl p-8 border border-orange-500/30 relative">
+            <button onclick="closeOrder()" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            
+            <h2 class="text-2xl font-bold heading-font mb-2">Оформление заказа</h2>
+            <p id="selectedItem" class="text-orange-500 font-bold mb-6 italic"></p>
+
+            <form id="purchaseForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Ваш ID в Standoff 2</label>
+                    <input type="text" placeholder="12345678" required class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500 transition">
+                </div>
+                <div>
+                    <label class="block text-sm text-gray-400 mb-1">Ссылка на VK или Telegram</label>
+                    <input type="text" placeholder="@yourname" required class="w-full bg-black/40 border border-white/10 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500 transition">
+                </div>
+                <div class="pt-4">
+                    <button type="submit" class="w-full btn-primary py-4 rounded-xl font-bold text-lg uppercase tracking-wider">
+                        ОПЛАТИТЬ <span id="itemPrice"></span> ₽
+                    </button>
+                </div>
+            </form>
+            <p class="text-[10px] text-gray-500 mt-4 text-center">Нажимая кнопку, вы соглашаетесь с правилами нашего сервиса.</p>
+        </div>
+    </div>
+
+    <!-- Уведомление об успехе (скрыто) -->
+    <div id="successToast" class="fixed bottom-10 right-10 bg-green-600 text-white px-6 py-4 rounded-2xl shadow-2xl transform translate-y-40 transition-transform duration-500 z-[200] flex items-center gap-3">
+        <i class="fas fa-check-circle text-2xl"></i>
+        <div>
+            <div class="font-bold">Заявка принята!</div>
+            <div class="text-sm">Ожидайте сообщения от оператора.</div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('orderModal');
+        const selectedItemText = document.getElementById('selectedItem');
+        const itemPriceText = document.getElementById('itemPrice');
+        const successToast = document.getElementById('successToast');
+
+        function openOrder(name, price) {
+            selectedItemText.innerText = `Пакет: ${name}`;
+            itemPriceText.innerText = price;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeOrder() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Закрытие при клике вне окна
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeOrder();
+            }
+        }
+
+        // Обработка формы
+        document.getElementById('purchaseForm').onsubmit = function(e) {
+            e.preventDefault();
+            closeOrder();
+            
+            // Показываем уведомление
+            successToast.classList.remove('translate-y-40');
+            
+            setTimeout(() => {
+                successToast.classList.add('translate-y-40');
+            }, 5000);
+            
+            this.reset();
+        }
+
+        // Плавная прокрутка
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
